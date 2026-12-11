@@ -1096,8 +1096,11 @@ def solve(f, *symbols, **flags):
                     return []
                 ok = True
             else:
-                if fi.is_constant():
-                    ok = True
+                ok = fi.is_constant()
+                if ok is None and fi.is_rational_function():
+                    # Poles in the original expression can mask a constant.
+                    fi = cancel(fi)
+                    ok = fi.is_number
         if ok:
             newf.append(fi)
     if not newf:
